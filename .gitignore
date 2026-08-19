@@ -1,0 +1,16 @@
+# Obsidian markdown content (private notes, not for publishing)
+美食探店/
+旅游攻略/
+健身减脂/
+游戏电竞/
+影音娱乐/
+知识科普/
+生活日常/
+00_收藏总览.md
+
+# Python
+__pycache__/
+
+# OS
+Thumbs.db
+.DS_Store

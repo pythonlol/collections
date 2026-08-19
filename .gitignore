@@ -8,8 +8,17 @@
 生活日常/
 00_收藏总览.md
 
+# Node.js
+node_modules/
+package-lock.json
+
 # Python
 __pycache__/
+
+# Temp files
+scrape_errors.json
+test_page.html
+test_fetch.py
 
 # OS
 Thumbs.db

@@ -28,10 +28,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
 .card{background:#fff;border-radius:10px;overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 1px 3px rgba(0,0,0,.08);text-decoration:none;color:inherit;display:block}
 .card:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.12)}
 .card:active{transform:translateY(0)}
-.card-img-wrap{position:relative}
-.card-img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#f0f0f0;display:block}
+.card-img-wrap{position:relative;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;aspect-ratio:3/4}
+.card-img-wrap::after{content:'🎬';font-size:36px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:0}
+.card-img{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:1}
 .card-ph{width:100%;aspect-ratio:3/4;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;font-size:36px}
-.play-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;background:rgba(0,0,0,.55);border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s}
+.play-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;background:rgba(0,0,0,.55);border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;z-index:2}
 .card:hover .play-icon{opacity:1}
 .play-icon::after{content:"";border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent #fff;margin-left:3px}
 .card-body{padding:8px 10px}
@@ -112,7 +113,7 @@ function render(){
   empty.style.display='none';
   grid.innerHTML = items.map(item => {
     const img = item.image
-      ? '<div class="card-img-wrap"><img class="card-img" src="'+item.image+'" loading="lazy" onerror="this.parentNode.className=\'card-ph\';this.parentNode.innerHTML=\'🎬\'"><div class="play-icon"></div></div>'
+      ? '<div class="card-img-wrap"><img class="card-img" src="'+item.image+'" loading="lazy" onerror="retryImg(this)"><div class="play-icon"></div></div>'
       : '<div class="card-ph">🎬</div>';
     const title = esc(item.title||'');
     const author = esc(item.author||'');
@@ -125,6 +126,14 @@ function render(){
 }
 
 function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+
+function retryImg(img){
+  if(img.dataset.rt){ img.style.opacity='0'; return; }
+  img.dataset.rt='1';
+  img.style.opacity='0';
+  var s=img.src;
+  setTimeout(function(){ img.style.opacity=''; img.src=''; img.src=s; }, 3000);
+}
 
 function selectCat(cat){
   curCat = cat;
